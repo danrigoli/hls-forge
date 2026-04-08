@@ -1,0 +1,39 @@
+{
+  "name": "hls-forge",
+  "version": "0.1.0",
+  "description": "Transcode any video into adaptive-bitrate HLS (plus a shareable MP4) from a CLI or a drag-and-drop web UI. Wraps ffmpeg.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Dan Rigoli",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danrigoli/hls-forge.git"
+  },
+  "keywords": ["ffmpeg", "hls", "transcode", "video", "adaptive-bitrate", "cli"],
+  "bin": {
+    "hls-forge": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "files": ["dist", "web"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "serve": "tsx src/server.ts",
+    "check": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
