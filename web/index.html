@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hls-forge</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+    <style>
+      :root {
+        --bg: #0c0d10;
+        --panel: #15171c;
+        --line: #262a33;
+        --fg: #e8eaed;
+        --muted: #8b909c;
+        --accent: #ff6a3d;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        background: var(--bg);
+        color: var(--fg);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 48px 20px;
+      }
+      header { text-align: center; margin-bottom: 32px; }
+      h1 { font-size: 40px; margin: 0; letter-spacing: -1px; }
+      h1 span { color: var(--accent); }
+      header p { color: var(--muted); margin: 8px 0 0; }
+      main { width: 100%; max-width: 760px; }
+      #drop {
+        border: 2px dashed var(--line);
+        border-radius: 14px;
+        background: var(--panel);
+        padding: 56px 24px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      #drop.hover { border-color: var(--accent); background: #1b1d23; }
+      #drop strong { color: var(--accent); }
+      #drop small { display: block; color: var(--muted); margin-top: 10px; }
+      .bar {
+        height: 10px;
+        background: #20232b;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 28px;
+        display: none;
+      }
+      .bar > span {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--accent);
+        transition: width 0.3s;
+      }
+      #status { color: var(--muted); margin-top: 12px; min-height: 20px; text-align: center; }
+      video { width: 100%; margin-top: 28px; border-radius: 12px; background: #000; display: none; }
+      .meta { display: none; margin-top: 16px; gap: 8px; flex-wrap: wrap; }
+      .chip {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      a.dl { color: var(--accent); text-decoration: none; }
+      footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>hls<span>·</span>forge</h1>
+      <p>Drop a video → adaptive HLS + shareable MP4, played right here.</p>
+    </header>
+    <main>
+      <div id="drop">
+        <strong>Drop a video</strong> or click to choose
+        <small>mp4 · mov · mkv · webm — transcoded locally with ffmpeg</small>
+        <input id="file" type="file" accept="video/*" hidden />
+      </div>
+      <div class="bar"><span id="fill"></span></div>
+      <div id="status"></div>
+      <div class="meta" id="meta"></div>
+      <video id="player" controls playsinline></video>
+    </main>
+    <footer>no upload to the cloud — everything stays on your machine</footer>
+    <script src="./app.js"></script>
+  </body>
+</html>
